@@ -11,7 +11,7 @@ router.post("/login", userController.loginUser);
 
 router.get("/details", verify, userController.getProfile);
 
-router.patch("/:id/set-as-admin", verify, verifyAdmin, userController.setUserAsAdmin);
+router.patch("/:id/set-as-admin", verify, userController.setUserAsAdmin);
 
 router.patch("/update-password", verify, userController.updatePassword);
 
