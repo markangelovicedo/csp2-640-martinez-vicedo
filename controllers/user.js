@@ -151,6 +151,6 @@ module.exports.updatePassword = (req, res) => {
                 }
             }
         })
+        .catch(error => errorHandler(error, req, res));
     }
-    .catch(error => errorHandler(error, req, res));
 };
