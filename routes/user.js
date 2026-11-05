@@ -11,4 +11,6 @@ router.post("/login", userController.loginUser);
 
 router.get("/details", verify, userController.getProfile);
 
+router.patch("/update-password", verify, userController.updatePassword);
+
 module.exports = router;

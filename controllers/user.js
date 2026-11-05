@@ -85,3 +85,44 @@ module.exports.getProfile = (req, res) => {
     })
     .catch(error => errorHandler(error, req, res));
 };
+
+
+module.exports.updatePassword = (req, res) => {
+
+    if(!req.body.newPassword || req.body.newPassword.length < 8) {
+
+        return res.status(400).send({ message: 'Password must be at least 8 characters long' });
+
+    } else {
+
+        return User.findById(req.user.id)
+        .then(user => {
+
+            if(!user) {
+
+                return res.status(404).send({ message: 'User not found' });
+
+            } else {
+
+                const isPasswordCorrect = bcrypt.compareSync(req.body.currentPassword, user.password);
+
+                if(isPasswordCorrect) {
+
+                    user.password = bcrypt.hashSync(req.body.newPassword, 10);
+
+                    return user.save()
+                    .then(result => res.status(200).send({
+                        message: 'Password updated successfully'
+                    }))
+                    .catch(error => errorHandler(error, req, res));
+
+                } else {
+
+                    return res.status(401).send({ message: 'Incorrect current password' });
+
+                }
+            }
+        })
+        .catch(error => errorHandler(error, req, res));
+    }
+};
