@@ -85,3 +85,32 @@ module.exports.getProfile = (req, res) => {
     })
     .catch(error => errorHandler(error, req, res));
 };
+
+module.exports.setUserAsAdmin = (req, res) => {
+
+    return User.findById(req.params.id)
+        .then(user => {
+        	if (!user) {
+        		return res.status(404).send({
+        			message: 'User not found'
+        		});
+        	}
+
+        	if (user.isAdmin) {
+        		return res.status(200).send({
+        			message: 'User is already an Admin',
+        			user: user
+        		})
+        	}
+
+        	user.isAdmin = true;
+        	return user.save()
+        	.then(updatedUser => {
+        		return res.status(200).send({
+        			message: 'User has been promoted to Admin',
+        			user: updatedUser
+        		})
+        	})
+        })
+        .catch(error => errorHandler(error, req, res));
+};
