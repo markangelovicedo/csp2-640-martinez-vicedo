@@ -1,9 +1,9 @@
 const express = require("express");
 const mongoose = require("mongoose");
-
 const cors = require("cors");
 
 const userRoutes = require("./routes/user");
+const productRoutes = require("./routes/product");
 
 require('dotenv').config();
 
@@ -25,6 +25,7 @@ mongoose.connection.once('open', () => console.log('Now connected to MongoDB Atl
 
 
 app.use("/users", userRoutes);
+app.use("/products", productRoutes);
 
 
 if(require.main === module) {
