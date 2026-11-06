@@ -1,0 +1,21 @@
+const express = require("express");
+const productController = require("../controllers/product");
+
+const { verify, verifyAdmin } = require("../auth");
+
+//[SECTION] Routing Component
+const router = express.Router();
+
+//[SECTION] Route for creating a product
+router.post("/", verify, verifyAdmin, productController.addProduct); 
+
+//[SECTION] Route for retrieving all products
+router.get("/all", verify, verifyAdmin, productController.getAllProducts); 
+
+//[SECTION] Route for retrieving all active products
+router.get("/active", productController.getAllActive);
+
+//[SECTION] Route for retrieving a specific product
+router.get("/:productId", productController.getProduct);
+
+module.exports = router;
