@@ -5,11 +5,11 @@ const { verify } = require("../auth");
 
 const router = express.Router();
 
-router.get("/get-cart", verify, cartControllers.retrieveCart);
+router.get("/get-cart", verify, cartController.retrieveCart);
 
-router.post("/add-to-cart", verify, cartControllers.addToCart);
+router.post("/add-to-cart", verify, cartController.addToCart);
 
-router.patch("/update-cart-quantity", verify, cartControllers.updateCartQuantity);
+router.patch("/update-cart-quantity", verify, cartController.updateCartQuantity);
 
 
 module.exports = router;
