@@ -78,3 +78,16 @@ module.exports.errorHandler = (err, req, res, next) => {
 		}
 	});
 };
+
+
+module.exports.verifyNonAdmin = (req, res, next) => {
+
+    if(req.user && !req.user.isAdmin) {
+        next();
+    } else {
+        return res.status(403).send({
+            auth: "Failed",
+            message: "Action Forbidden"
+        });
+    }
+}
