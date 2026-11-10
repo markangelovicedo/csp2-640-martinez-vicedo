@@ -35,3 +35,33 @@ module.exports.checkoutOrder = (req, res) => {
 	})
 	.catch(error => errorHandler(error, req, res))
 }
+
+module.exports.myOrders = (req, res) => {
+
+    return Order.find({ userId: req.user.id })
+    .then(order => {
+        return res.status(200).send(order);
+    })
+    .catch(error => errorHandler(error, req, res));
+}
+
+module.exports.getAllOrders = (req, res) => {
+     return Order.find()
+    .then(orders => {
+
+        if(orders.length > 0) {
+
+            return res.status(200).send(orders);
+
+        } else {
+
+            return res.status(404).send({
+                message: 'No orders found'
+            });
+
+        }
+
+    })
+    .catch(error => errorHandler(error, req, res));
+
+};
