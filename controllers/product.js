@@ -205,3 +205,42 @@ module.exports.searchByPrice = (req, res) => {
     })
     .catch(error => errorHandler(error, req, res))
 }
+
+// [SECTION] Search Products By Name
+module.exports.searchProductsByName = (req, res) => {
+
+    let productName = req.query.name;
+
+    if(!productName) {
+
+        return res.status(400).send({
+            message: 'Product name is required'
+        });
+
+    } else {
+
+        // Search products using their names
+        return Product.find({
+            name: { $regex: productName, $options: 'i' },
+            isActive: true
+        })
+        .then(result => {
+
+            if(result.length > 0) {
+
+                return res.status(200).send(result);
+
+            } else {
+
+                return res.status(404).send({
+                    message: 'No products found'
+                });
+
+            }
+
+        })
+        .catch(error => errorHandler(error, req, res));
+
+    }
+
+};
