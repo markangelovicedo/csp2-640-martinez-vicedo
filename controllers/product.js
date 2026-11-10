@@ -209,7 +209,7 @@ module.exports.searchByPrice = (req, res) => {
 // [SECTION] Search Products By Name
 module.exports.searchProductsByName = (req, res) => {
 
-    let productName = req.query.name;
+    let productName = req.body.name;
 
     if(!productName) {
 
