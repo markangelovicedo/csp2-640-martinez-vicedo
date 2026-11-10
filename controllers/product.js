@@ -181,3 +181,27 @@ module.exports.activateProduct = (req, res) => {
     .catch(error => errorHandler(error, req, res))
 
 }
+
+module.exports.searchByPrice = (req, res) => {
+    const minPrice = req.body.minPrice;
+    const maxPrice = req.body.maxPrice;
+
+    const filter = {
+        price: {}
+    };
+
+    if(minPrice !== undefined) {
+            filter.price.$gte = minPrice
+        }
+
+    if(maxPrice !== undefined) {
+        filter.price.$lte = maxPrice
+    }
+
+    return Product.find(filter)
+    .then(product => {
+        return res.status(200).send(product)
+        
+    })
+    .catch(error => errorHandler(error, req, res))
+}

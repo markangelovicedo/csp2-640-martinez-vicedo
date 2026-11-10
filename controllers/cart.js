@@ -211,3 +211,24 @@ module.exports.updateCartQuantity = (req, res) => {
     .catch(error => errorHandler(error, req, res));
 
 };
+
+module.exports.clearCart = (req, res) => {
+
+    return Cart.findOne({ userId: req.user.id})
+    .then(cart => {
+        if(!cart) {
+            return res.status(404).send({ message: "Cart not found"});
+        }
+        cart.cartItems = [];
+        cart.totalPrice = 0;
+
+        return cart.save()
+        .then(cart => {
+            return res.status(200).send({
+                message: "Cart cleared successfully",
+                cart: cart
+            })
+        })
+    })
+    .catch(error => errorHandler(error, req, res))
+}
