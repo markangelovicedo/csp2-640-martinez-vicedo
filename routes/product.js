@@ -24,4 +24,5 @@ router.patch("/:productId/activate", verify, verifyAdmin, productController.acti
 
 router.post("/search-by-price", productController.searchByPrice);
 
+router.post("/search-by-name", productController.searchProductsByName);
 module.exports = router;
