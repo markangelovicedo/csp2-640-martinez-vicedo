@@ -211,3 +211,62 @@ module.exports.updateCartQuantity = (req, res) => {
     .catch(error => errorHandler(error, req, res));
 
 };
+
+
+// [SECTION] Remove Item From Cart
+module.exports.removeFromCart = (req, res) => {
+
+    let productId = req.params.productId;
+
+    // Find the cart of the logged in user
+    return Cart.findOne({ userId: req.user.id })
+    .then(cart => {
+
+        if(!cart) {
+
+            return res.status(404).send({
+                message: 'Cart not found'
+            });
+
+        } else {
+
+            // Check if the product exists in the cart
+            let itemIndex = cart.cartItems.findIndex(
+                item => item.productId.toString() === productId
+            );
+
+            if(itemIndex === -1) {
+
+                return res.status(404).send({
+                    message: 'Item not found in cart'
+                });
+
+            } else {
+
+                // Remove the product from the cart
+                cart.cartItems.splice(itemIndex, 1);
+
+                // Update the total price
+                cart.totalPrice = cart.cartItems.reduce(
+                    (total, item) => total + item.subtotal, 0
+                );
+
+                // Save the updated cart
+                return cart.save()
+                .then(result => {
+                    return res.status(200).send({
+                        success: true,
+                        message: 'Item removed from cart successfully',
+                        cart: result
+                    });
+                })
+                .catch(error => errorHandler(error, req, res));
+
+            }
+
+        }
+
+    })
+    .catch(error => errorHandler(error, req, res));
+
+};
