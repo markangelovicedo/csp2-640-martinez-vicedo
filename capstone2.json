@@ -1,5 +1,5 @@
 {
-	"url": "https://emga54uzg7.execute-api.us-east-2.amazonaws.com/production/products/active",
+	"url": "https://emga54uzg7.execute-api.us-east-2.amazonaws.com/production",
 	"routesPrefix": {
 
 		"users": "/users",
