@@ -14,7 +14,7 @@ const app = express();
 app.use(express.json());
 
 const corsOptions = {
-	origin: ['http://localhost:8000'],
+	origin: "*",
 	credentials: true,
 	optionsSuccessStatus:200
 };
@@ -32,10 +32,13 @@ app.use("/cart", cartRoutes);
 app.use("/orders", orderRoutes)
 
 
-/*if(require.main === module) {
-	app.listen(process.env.PORT, () => {
-		console.log(`API is now online on port ${ process.env.PORT || 3000 }`);
-	});
-};*/
+if (require.main === module) {
+    const PORT = process.env.PORT || 3000;
+
+
+    app.listen(PORT, '0.0.0.0', () => {
+        console.log(API is now online on port ${PORT});
+    });
+}
 
 module.exports = { app, mongoose };
