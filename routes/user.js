@@ -16,4 +16,4 @@ router.patch("/:id/set-as-admin", verify, userController.setUserAsAdmin);
 router.patch("/update-password", verify, userController.updatePassword);
 
 
-module.exports = router;
+module.exports = router;   
